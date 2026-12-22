@@ -1,0 +1,6 @@
+---
+description: โครงสร้างและกติกาของ monorepo นี้
+alwaysApply: true
+---
+
+ทำตามกติกาใน `AGENTS.md` ที่ root ของ repo เสมอ (โครงสร้าง, การเพิ่ม module/job, การ import แบบ ESM `.js`, ใช้ `config`/`logger`/`AppError` จาก `@app/core`)

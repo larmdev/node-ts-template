@@ -1,0 +1,28 @@
+/** Error ที่ตั้งใจโยน และสามารถส่งต่อให้ client ได้ */
+export class AppError extends Error {
+  constructor(
+    public readonly statusCode: number,
+    public readonly code: string,
+    message: string,
+    public readonly details?: unknown,
+  ) {
+    super(message);
+    this.name = "AppError";
+  }
+
+  static badRequest(message = "Bad request", details?: unknown) {
+    return new AppError(400, "BAD_REQUEST", message, details);
+  }
+
+  static unauthorized(message = "Unauthorized") {
+    return new AppError(401, "UNAUTHORIZED", message);
+  }
+
+  static forbidden(message = "Forbidden") {
+    return new AppError(403, "FORBIDDEN", message);
+  }
+
+  static notFound(message = "Not found") {
+    return new AppError(404, "NOT_FOUND", message);
+  }
+}
