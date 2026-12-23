@@ -38,9 +38,15 @@ importers:
       '@app/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@app/queue':
+        specifier: workspace:*
+        version: link:../../packages/queue
       fastify:
         specifier: ^5.2.0
         version: 5.12.10
+      fastify-plugin:
+        specifier: ^5
+        version: 5.1.0
       zod:
         specifier: ^3.24.1
         version: 3.25.76
@@ -50,6 +56,9 @@ importers:
       '@app/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@app/queue':
+        specifier: workspace:*
+        version: link:../../packages/queue
       bullmq:
         specifier: ^5.34.0
         version: 5.81.6
@@ -70,6 +79,21 @@ importers:
         version: 3.25.76
 
   packages/lib-example: {}
+
+  packages/queue:
+    dependencies:
+      '@app/core':
+        specifier: workspace:*
+        version: link:../core
+      bullmq:
+        specifier: ^5.34.0
+        version: 5.81.6
+      ioredis:
+        specifier: ^5.4.2
+        version: 5.11.1
+      zod:
+        specifier: ^3.24.1
+        version: 3.25.76
 
 packages:
 
@@ -1169,6 +1193,9 @@ packages:
 
   fast-uri@4.2.4:
     resolution: {integrity: sha512-ARrctoImibWG27hlPe0Gc93d6HwZBYipqd9QhnXyYzS101vKmqx2J/1R8kzhnnYTph0umtJqu9rqIuYtVDaAOg==}
+
+  fastify-plugin@5.1.0:
+    resolution: {integrity: sha512-FAIDA8eovSt5qcDgcBvDuX/v0Cjz0ohGhENZ/wpc3y+oZCY2afZ9Baqql3g/lC+OHRnciQol4ww7tuthOb9idw==}
 
   fastify@5.12.10:
     resolution: {integrity: sha512-ieKIElsU4FcDj/7IQ9y3WivB9MKY7z5c7g3MkKysqb+kW2aG5cQ9SPTY8DD7sM8uqWq1/PidFT/6GczhUZaaMg==}
@@ -2702,6 +2729,8 @@ snapshots:
   fast-uri@3.1.9: {}
 
   fast-uri@4.2.4: {}
+
+  fastify-plugin@5.1.0: {}
 
   fastify@5.12.10:
     dependencies:

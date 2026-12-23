@@ -11,7 +11,9 @@
   },
   "dependencies": {
     "@app/core": "workspace:*",
+    "@app/queue": "workspace:*",
     "fastify": "^5.2.0",
+    "fastify-plugin": "^5",
     "zod": "^3.24.1"
   }
 }

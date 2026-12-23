@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import type { JobQueue } from "@app/queue";
 import { buildApp } from "../../app.js";
 import { healthResponseSchema } from "./health.schema.js";
 
@@ -6,7 +7,7 @@ describe("GET /health", () => {
   let app: Awaited<ReturnType<typeof buildApp>>;
 
   beforeAll(async () => {
-    app = await buildApp();
+    app = await buildApp({ queue: {} as JobQueue });
   });
 
   afterAll(async () => {

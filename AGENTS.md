@@ -7,6 +7,7 @@ Monorepo: pnpm workspaces + TypeScript (ESM, Node 22+). อ่านไฟล์
 - `apps/api` – HTTP API (Fastify). `src/app.ts` สร้าง app, `src/main.ts` เริ่ม server
 - `apps/worker` – background jobs (BullMQ + Redis)
 - `packages/core` – `config` (zod env), `logger` (pino), `AppError` ใช้ร่วมทุก app
+- `packages/queue` – นิยาม job ที่ api กับ worker ใช้ร่วมกัน (`QUEUE_NAME`, `JOBS` schemas, `createQueue`, `enqueue`)
 - `packages/lib-example` – ตัวอย่าง library ที่ไม่ผูกกับ framework
 
 ## Rules
@@ -30,9 +31,14 @@ Monorepo: pnpm workspaces + TypeScript (ESM, Node 22+). อ่านไฟล์
 
 จากนั้น register ที่ `src/app.ts` ด้วย `app.register(<name>Routes, { prefix: "/<name>" })`
 
-## เพิ่ม job ใหม่ใน worker
+## เพิ่ม job ใหม่ (API -> queue -> worker)
 
-สร้าง `apps/worker/src/jobs/<name>.job.ts` (export ชื่อ job, data type, handler) แล้วลงทะเบียนใน `jobs/index.ts`
+1. เพิ่ม schema ใน `JOBS` ที่ `packages/queue/src/jobs.ts` (key คือชื่อ job)
+2. สร้าง `apps/worker/src/jobs/<name>.job.ts` export handler `(data: JobData<"<name>">, job) => Promise<result>`
+3. ลงทะเบียน handler ใน `apps/worker/src/jobs/index.ts` (TypeScript จะ error ถ้าลืม)
+4. ฝั่ง API ส่ง job ด้วย `enqueue(app.queue, "<name>", data)` แล้วตอบ `202` พร้อม `jobId`
+
+ใน test ของ API ให้ส่ง queue ปลอมผ่าน `buildApp({ queue })` ห้ามต่อ Redis จริง
 
 ## เพิ่ม app/package ใหม่
 

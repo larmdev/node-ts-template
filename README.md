@@ -10,6 +10,7 @@ apps/
   worker/       BullMQ worker (jobs/*.job.ts)
 packages/
   core/         config (zod), logger (pino), AppError
+  queue/        นิยาม job ที่ api กับ worker ใช้ร่วมกัน (BullMQ)
   lib-example/  ตัวอย่าง library
 ```
 
@@ -38,6 +39,17 @@ pnpm dev                  # api ที่ http://localhost:3000/health
 | `pnpm lint` | ESLint |
 | `pnpm typecheck` | ตรวจ type ทุก package |
 | `pnpm start:api` / `pnpm start:worker` | รันตัวที่ build แล้ว |
+
+## ส่งงานจาก API ไปให้ worker
+
+```powershell
+# ส่ง job (ได้ 202 พร้อม jobId)
+Invoke-RestMethod -Method Post http://localhost:3000/jobs/example `
+  -ContentType "application/json" -Body '{"message":"hello"}'
+
+# ดูสถานะ: waiting -> active -> completed (หรือ failed)
+Invoke-RestMethod http://localhost:3000/jobs/1
+```
 
 ## ตัดส่วนที่ไม่ใช้
 
